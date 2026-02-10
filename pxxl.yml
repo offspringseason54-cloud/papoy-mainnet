@@ -1,0 +1,14 @@
+version: "1.0"
+runtime: node
+nodeVersion: "22"
+port: 3000
+
+build:
+  install: "npm install --legacy-peer-deps"
+  build: "npm run generate"
+
+start: "npm run preview"
+
+env:
+  NODE_ENV: "production"
+  NPM_CONFIG_PRODUCTION: "false"
