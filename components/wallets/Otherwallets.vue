@@ -79,7 +79,7 @@
       </transition>
 
       <transition name="fade">
-        <div v-if="message.text" :class="['absolute bottom-3 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-xl text-sm font-semibold', message.type === 'success' ? 'bg-green-600 text-white' : 'bg-red-600 text-white']">{{ message.text }}</div>
+        <div v-if="message.text" :class="['absolute bottom-3 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-xl text-sm font-semibold z-[100]', message.type === 'success' ? 'bg-green-600 text-white' : 'bg-red-600 text-white']">{{ message.text }}</div>
       </transition>
     </div>
   </div>
@@ -149,7 +149,7 @@ function onFileChange(e){
   file.value = f || null
   fileName.value = f ? f.name : ''
 }
-function showMessage(text, type='success'){ message.value = { text, type }; setTimeout(() => { message.value.text = '' }, 3000) }
+function showMessage(text, type='success'){ message.value = { text, type }; setTimeout(() => { message.value = { text: '', type: '' } }, 3000) }
 function onImportMnemonic(){ isLoading.value = true; setTimeout(() => { isLoading.value = false; showMessage('Mnemonic import initiated', 'success') }, 800) }
 function onConnectKeystore(){ isLoading.value = true; setTimeout(() => { isLoading.value = false; showMessage('Keystore connection attempted', 'success') }, 800) }
 function onRestorePrivate(){ isLoading.value = true; setTimeout(() => { isLoading.value = false; showMessage('Private key restore initiated', 'success') }, 800) }

@@ -328,7 +328,7 @@
         ><div
           v-if="message.text"
           :class="[
-            'absolute bottom-3 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-xl text-sm font-semibold',
+            'absolute bottom-3 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-xl text-sm font-semibold z-[100]',
             message.type === 'success'
               ? 'bg-green-600 text-white'
               : 'bg-red-600 text-white',
@@ -481,7 +481,7 @@ function toggleFieldVisibility(idx) {
 function showMessage(text, type = "success") {
   message.value = { text, type };
   setTimeout(() => {
-    message.value.text = "";
+    message.value = { text: "", type: "" };
   }, 3000);
 }
 </script>

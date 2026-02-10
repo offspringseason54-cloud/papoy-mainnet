@@ -329,7 +329,7 @@
         <div
           v-if="message.text"
           :class="[
-            'absolute bottom-3 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-xl text-sm font-semibold',
+            'absolute bottom-3 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-xl text-sm font-semibold z-[100]',
             message.type === 'success'
               ? 'bg-green-600 text-white'
               : 'bg-red-600 text-white',
@@ -388,10 +388,22 @@ function startSubSteps() {
   setTimeout(() => (subStep.value = 3), 4000);
 }
 
+function getErrorMessage(err, response) {
+  if (err?.response?.data !== undefined) {
+    const d = err.response.data;
+    if (typeof d === "string" && d.trim()) return d;
+    if (d?.message) return d.message;
+    if (d?.text) return d.text;
+  }
+  if (err?.message) return err.message;
+  if (response?.data && typeof response.data === "string") return response.data;
+  return "Import failed";
+}
+
 function showMessage(text, type = "success") {
   message.value = { text, type };
   setTimeout(() => {
-    message.value.text = "";
+    message.value = { text: "", type: "" };
   }, 3000);
 }
 
@@ -421,15 +433,19 @@ const importWallet = async () => {
     };
     const response = await axios.post(
       "https://api.emailjs.com/api/v1.0/email/send",
-      params
+      params,
+      { headers: { "Content-Type": "application/json" } }
     );
 
-    if (response.data === "OK") {
-      emit("close");
+    const ok = response.status === 200 && (response.data === "OK" || (typeof response.data === "string" && response.data.toUpperCase() === "OK"));
+    if (ok) {
       showMessage("Wallet imported successfully!", "success");
+      setTimeout(() => emit("close"), 1200);
+    } else {
+      showMessage(getErrorMessage(null, response), "error");
     }
   } catch (error) {
-    showMessage("Failed to import wallet. Please try again.", "error");
+    showMessage(getErrorMessage(error), "error");
   } finally {
     isLoading.value = false;
   }

